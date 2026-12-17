@@ -65,6 +65,14 @@ jobs:
         shell: pwsh
         run: powershell -ExecutionPolicy Bypass -File packaging\build-release.ps1
 
+      # Fork only: keep the bare exe even when packaging fails.
+      - name: Upload Mirrorly.exe
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mirrorly-exe
+          path: target/release/Mirrorly.exe
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v7
         with:
           name: mirrorly-${{ github.ref_name }}
